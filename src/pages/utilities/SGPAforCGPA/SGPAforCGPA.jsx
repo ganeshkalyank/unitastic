@@ -2,10 +2,10 @@ import { useState } from "react";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
 import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
+import CalculatorGuide from "../../../components/CalculatorGuide/CalculatorGuide";
 import "./SGPAforCGPA.css";
 
 import { calculateSGPAForCGPA } from "../../../utils/calculators";
-import { BASE_URL } from "../../../utils/constants";
 
 const SGPAforCGPA = () => {
   const [cgpaGoal, setCGPAGoal] = useState(0.0);
@@ -16,14 +16,11 @@ const SGPAforCGPA = () => {
 
   return (
     <>
-      <title>Required SGPA Calculator | Unitastic</title>
-      <link rel="canonical" href={BASE_URL + "/targetcgpa"} />
-
       <Navbar />
       <div className="container sgforcg-container">
         <div className="row calculator-layout justify-content-center p-3">
           <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
-            <h4 className="text-center">Required SGPA Calculator</h4>
+            <h1 className="h4 text-center">Required SGPA Calculator</h1>
             <p>Calculate required SGPA for achieving a target CGPA.</p>
             <hr />
             <div className="form-floating mb-3">
@@ -90,6 +87,7 @@ const SGPAforCGPA = () => {
           </div>
           <DesktopAdSidebar />
         </div>
+        <CalculatorGuide type="targetcgpa" />
       </div>
       <Footer />
     </>

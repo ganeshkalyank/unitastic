@@ -3,7 +3,9 @@ import AdUnit from "./AdUnit";
 import "./DesktopAdSidebar.css";
 
 const DesktopAdSidebar = () => {
-  const [hasRoom, setHasRoom] = useState(() => window.innerWidth >= 1400);
+  const [hasRoom, setHasRoom] = useState(
+    () => typeof window !== "undefined" && window.innerWidth >= 1400,
+  );
 
   useEffect(() => {
     const updateWidth = () => setHasRoom(window.innerWidth >= 1400);

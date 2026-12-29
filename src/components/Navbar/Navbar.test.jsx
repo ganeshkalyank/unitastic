@@ -106,6 +106,20 @@ describe("Navbar Component", () => {
     expect(screen.getByText("Class Skippability")).toBeInTheDocument();
   });
 
+  test("keeps Material Hub without the inactive Material Base link", () => {
+    render(
+      <RouterWrapper>
+        <Navbar />
+      </RouterWrapper>
+    );
+
+    expect(screen.queryByText("Material Base")).not.toBeInTheDocument();
+    expect(screen.getByText("Material Hub")).toHaveAttribute(
+      "href",
+      "https://linktr.ee/materialhub"
+    );
+  });
+
   test("renders useful links with correct attributes", () => {
     onAuthStateChanged.mockImplementation((auth, callback) => {
       callback(null);

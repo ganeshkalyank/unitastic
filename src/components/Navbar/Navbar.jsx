@@ -144,16 +144,6 @@ const Navbar = () => {
                 <li>
                   <a
                     className="dropdown-item"
-                    href="https://materialbase.github.io/"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Material Base
-                  </a>
-                </li>
-                <li>
-                  <a
-                    className="dropdown-item"
                     href="https://linktr.ee/materialhub"
                     target="_blank"
                     rel="noreferrer"

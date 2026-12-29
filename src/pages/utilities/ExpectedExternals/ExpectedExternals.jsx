@@ -2,24 +2,21 @@ import { useState } from "react";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
 import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
+import CalculatorGuide from "../../../components/CalculatorGuide/CalculatorGuide";
 import "./ExpectedExternals.css";
 
 import { calculateExternals } from "../../../utils/calculators";
-import { BASE_URL } from "../../../utils/constants";
 
 const ExpectedExternals = () => {
   const [externals, setExternals] = useState({});
 
   return (
     <>
-      <title>Expected Externals | Unitastic</title>
-      <link rel="canonical" href={BASE_URL + "/externals"} />
-
       <Navbar />
       <div className="container externals-container">
         <div className="row calculator-layout justify-content-center p-3 mt-5">
           <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
-            <h4 className="text-center">Expected Externals</h4>
+            <h1 className="h4 text-center">Expected Externals</h1>
             <p>
               Calculate the externals marks required to get each overall grade
               based on internal marks.
@@ -75,6 +72,7 @@ const ExpectedExternals = () => {
           </div>
           <DesktopAdSidebar />
         </div>
+        <CalculatorGuide type="externals" />
       </div>
       <Footer />
     </>

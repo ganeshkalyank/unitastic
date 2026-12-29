@@ -4,10 +4,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import Footer from "../../../components/Footer/Footer";
 import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
+import CalculatorGuide from "../../../components/CalculatorGuide/CalculatorGuide";
 import "./SGPACalculator.css";
 
 import { calculateSGPA } from "../../../utils/calculators";
-import { BASE_URL } from "../../../utils/constants";
 
 const SGPACalculator = () => {
   const [subjects, setSubjects] = useState([]);
@@ -19,14 +19,11 @@ const SGPACalculator = () => {
 
   return (
     <>
-      <title>SGPA Calculator | Unitastic</title>
-      <link rel="canonical" href={BASE_URL + "/sgpa"} />
-
       <Navbar />
       <div className="container sgpa-container">
         <div className="row calculator-layout justify-content-center p-3">
           <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
-            <h4 className="text-center">SGPA Calculator</h4>
+            <h1 className="h4 text-center">SGPA Calculator</h1>
             <p>Calculate your SGPA based on credits and expected grade.</p>
             <hr />
             <button className="btn btn-primary rounded-5" onClick={addSubject}>
@@ -107,6 +104,7 @@ const SGPACalculator = () => {
           </div>
           <DesktopAdSidebar />
         </div>
+        <CalculatorGuide type="sgpa" />
       </div>
       <Footer />
     </>
