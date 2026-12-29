@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
 import "./AttendanceCalculator.css";
 
 import { calculateCanBunk } from "../../../utils/calculators";
@@ -18,8 +19,8 @@ const AttendanceCalculator = () => {
 
       <Navbar />
       <div className="container attendance-container">
-        <div className="row d-flex justify-content-center p-3 mt-5">
-          <div className="col-lg-6 container shadow bg-white p-3 rounded-3 bg-white">
+        <div className="row calculator-layout justify-content-center p-3 mt-5">
+          <div className="col-lg-6 container shadow bg-white p-3 rounded-3 bg-white calculator-card">
             <h4 className="text-center">Class Skippability Calculator</h4>
             <hr />
             <div className="form-floating mb-3">
@@ -55,6 +56,7 @@ const AttendanceCalculator = () => {
               <h5 className="text-center">You can&apos;t skip any classes</h5>
             )}
           </div>
+          <DesktopAdSidebar />
         </div>
       </div>
       <Footer />

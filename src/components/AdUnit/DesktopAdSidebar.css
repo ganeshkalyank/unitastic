@@ -1,0 +1,22 @@
+@media (min-width: 1400px) {
+  .calculator-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .calculator-layout > .calculator-card {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .calculator-sidebar {
+    grid-column: 3;
+    justify-self: end;
+    width: min(280px, calc(100% - 32px));
+  }
+
+  .calculator-sidebar .ad-unit {
+    margin: 0;
+  }
+}
