@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./main.css";
+import "./components/AdUnit/AdUnit.css";
 import "./components/AdUnit/DesktopAdSidebar.css";
 import "./components/CalculatorGuide/CalculatorGuide.css";
 import "./components/Navbar/Navbar.css";

@@ -11,6 +11,8 @@ for their existing URLs; the SPA redirect continues to handle other routes.
 Update the calculator guide text and metadata together in
 `src/components/CalculatorGuide/CalculatorGuide.jsx` when calculator
 assumptions change.
+Calculator and ad styles are included in the initial stylesheet so loading a
+calculator route does not depend on a separate CSS preload.
 
 ## Ads
 
