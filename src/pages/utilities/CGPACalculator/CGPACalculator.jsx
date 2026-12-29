@@ -5,9 +5,9 @@ import "./CGPACalculator.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
 import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
+import CalculatorGuide from "../../../components/CalculatorGuide/CalculatorGuide";
 
 import { calculateCGPA } from "../../../utils/calculators";
-import { BASE_URL } from "../../../utils/constants";
 
 const CGPACalculator = () => {
   const [semesters, setSemesters] = useState([]);
@@ -19,14 +19,11 @@ const CGPACalculator = () => {
 
   return (
     <>
-      <title>CGPA Calculator | Unitastic</title>
-      <link rel="canonical" href={BASE_URL + "/cgpa"} />
-
       <Navbar />
       <div className="container cgpa-container">
         <div className="row calculator-layout justify-content-center p-3">
           <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
-            <h4 className="text-center">CGPA Calculator</h4>
+            <h1 className="h4 text-center">CGPA Calculator</h1>
             <p>Calculate your CGPA based on SGPA and credits.</p>
             <hr />
             <button className="btn btn-primary rounded-5" onClick={addSemester}>
@@ -101,6 +98,7 @@ const CGPACalculator = () => {
           </div>
           <DesktopAdSidebar />
         </div>
+        <CalculatorGuide type="cgpa" />
       </div>
       <Footer />
     </>

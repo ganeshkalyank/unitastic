@@ -2,10 +2,10 @@ import { useState } from "react";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
 import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
+import CalculatorGuide from "../../../components/CalculatorGuide/CalculatorGuide";
 import "./AttendanceCalculator.css";
 
 import { calculateCanBunk } from "../../../utils/calculators";
-import { BASE_URL } from "../../../utils/constants";
 
 const AttendanceCalculator = () => {
   const [credits, setCredits] = useState(0);
@@ -14,14 +14,11 @@ const AttendanceCalculator = () => {
 
   return (
     <>
-      <title>Class Skippability | Unitastic</title>
-      <link rel="canonical" href={BASE_URL + "/attendance"} />
-
       <Navbar />
       <div className="container attendance-container">
         <div className="row calculator-layout justify-content-center p-3 mt-5">
           <div className="col-lg-6 container shadow bg-white p-3 rounded-3 bg-white calculator-card">
-            <h4 className="text-center">Class Skippability Calculator</h4>
+            <h1 className="h4 text-center">Class Skippability Calculator</h1>
             <hr />
             <div className="form-floating mb-3">
               <input
@@ -58,6 +55,7 @@ const AttendanceCalculator = () => {
           </div>
           <DesktopAdSidebar />
         </div>
+        <CalculatorGuide type="attendance" />
       </div>
       <Footer />
     </>

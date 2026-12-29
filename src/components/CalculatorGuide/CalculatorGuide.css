@@ -1,0 +1,16 @@
+.calculator-guide {
+  color: var(--secondary);
+  line-height: 1.5;
+}
+
+.calculator-guide h2 {
+  font-size: 1.35rem;
+}
+
+.calculator-guide-note {
+  font-size: 0.9rem;
+}
+
+.calculator-guide a {
+  color: #00777d;
+}

@@ -161,7 +161,7 @@ describe("ExpectedExternals Component", () => {
       </RouterWrapper>
     );
 
-    expect(document.title).toBe("Expected Externals | Unitastic");
+    expect(document.title).toBe("External Marks Calculator | Unitastic");
     const canonicalLink = document.querySelector('link[rel="canonical"]');
     expect(canonicalLink).toHaveAttribute("href", "https://unitastic.netlify.app/externals");
   });

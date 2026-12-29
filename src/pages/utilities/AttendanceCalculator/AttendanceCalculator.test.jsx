@@ -98,7 +98,7 @@ describe("AttendanceCalculator Component", () => {
       </RouterWrapper>
     );
 
-    expect(document.title).toBe("Class Skippability | Unitastic");
+    expect(document.title).toBe("Attendance Calculator - Class Skippability | Unitastic");
     const canonicalLink = document.querySelector('link[rel="canonical"]');
     expect(canonicalLink).toHaveAttribute("href", "https://unitastic.netlify.app/attendance");
   });

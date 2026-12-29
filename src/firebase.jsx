@@ -4,9 +4,9 @@ import { getFirestore } from "firebase/firestore";
 import { firebaseConfig } from "./config";
 import { getAuth } from "firebase/auth";
 
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-const db = getFirestore(app);
-const auth = getAuth(app);
+const app = import.meta.env.SSR ? null : initializeApp(firebaseConfig);
+const analytics = app ? getAnalytics(app) : null;
+const db = app ? getFirestore(app) : null;
+const auth = app ? getAuth(app) : null;
 
 export { analytics, db, auth };
