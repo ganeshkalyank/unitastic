@@ -1,12 +1,16 @@
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import axios from "axios";
 import { postContribution, postFeedback } from "./contribution";
 import { logEvent } from "firebase/analytics";
 
-const { post } = vi.hoisted(() => ({ post: vi.fn() }));
+const mocks = vi.hoisted(() => ({ post: vi.fn(), config: undefined }));
 
 vi.mock("axios", () => ({
-  default: { create: vi.fn(() => ({ post })) },
+  default: {
+    create: (config) => {
+      mocks.config = config;
+      return { post: mocks.post };
+    },
+  },
 }));
 vi.mock("firebase/analytics", () => ({ logEvent: vi.fn() }));
 vi.mock("../firebase", () => ({ analytics: "analytics" }));
@@ -41,18 +45,18 @@ describe.each([
   },
 ])("$event submission", ({ submit, path, payload, event, success }) => {
   beforeEach(() => {
-    post.mockReset();
+    mocks.post.mockReset();
     logEvent.mockClear();
   });
 
   test("posts the contract payload and handles a 202 response", async () => {
-    post.mockResolvedValue({ status: 202, data: { message: "Accepted" } });
+    mocks.post.mockResolvedValue({ status: 202, data: { message: "Accepted" } });
 
     await expect(submit(payload)).resolves.toBe(success);
-    expect(axios.create).toHaveBeenCalledWith({
+    expect(mocks.config).toEqual({
       baseURL: "https://api.ganeshkalyan.in",
     });
-    expect(post).toHaveBeenCalledWith(path, payload);
+    expect(mocks.post).toHaveBeenCalledWith(path, payload);
     expect(logEvent).toHaveBeenCalledWith(
       "analytics",
       `${event}_submitted`,
@@ -61,7 +65,7 @@ describe.each([
   });
 
   test("reports a problem response as a failure", async () => {
-    post.mockRejectedValue({
+    mocks.post.mockRejectedValue({
       response: { status: 400, data: { detail: "Request validation failed." } },
     });
 
@@ -76,7 +80,7 @@ describe.each([
   });
 
   test("reports an unexpected successful status as a failure", async () => {
-    post.mockResolvedValue({ status: 200 });
+    mocks.post.mockResolvedValue({ status: 200 });
 
     await expect(submit(payload)).resolves.toBe(
       "Oops! Something went wrong. Please try again.",
