@@ -211,6 +211,18 @@ describe("FeedbackForm Component", () => {
     expect(screen.getByLabelText("Message*")).toBeRequired();
   });
 
+  test("limits input lengths to the feedback API contract", () => {
+    render(
+      <RouterWrapper>
+        <FeedbackForm />
+      </RouterWrapper>
+    );
+
+    expect(screen.getByLabelText("Name*")).toHaveAttribute("maxLength", "200");
+    expect(screen.getByLabelText("Email*")).toHaveAttribute("maxLength", "320");
+    expect(screen.getByLabelText("Message*")).toHaveAttribute("maxLength", "5000");
+  });
+
   test("shows mandatory field indicator", () => {
     render(
       <RouterWrapper>

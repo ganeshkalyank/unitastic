@@ -191,6 +191,22 @@ describe("ContributionForm Component", () => {
     expect(screen.getByLabelText("Additional Info (if any)")).not.toBeRequired();
   });
 
+  test("limits input lengths to the contribution API contract", () => {
+    render(
+      <RouterWrapper>
+        <ContributionForm />
+      </RouterWrapper>
+    );
+
+    expect(screen.getByLabelText("Name*")).toHaveAttribute("maxLength", "200");
+    expect(screen.getByLabelText("Email*")).toHaveAttribute("maxLength", "320");
+    expect(screen.getByLabelText("Semester*")).toHaveAttribute("maxLength", "50");
+    expect(screen.getByLabelText("Department*")).toHaveAttribute("maxLength", "200");
+    expect(screen.getByLabelText("Course*")).toHaveAttribute("maxLength", "200");
+    expect(screen.getByLabelText("Drive URL*")).toHaveAttribute("maxLength", "2048");
+    expect(screen.getByLabelText("Additional Info (if any)")).toHaveAttribute("maxLength", "5000");
+  });
+
   test("handles submission without optional fields", async () => {
     const user = userEvent.setup();
     postContribution.mockResolvedValue("Success");

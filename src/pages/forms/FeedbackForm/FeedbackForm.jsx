@@ -42,6 +42,7 @@ const FeedbackForm = () => {
                   className="form-control"
                   id="name"
                   placeholder="Name"
+                  maxLength={200}
                   onChange={(e) =>
                     setFeedback({ ...feedback, name: e.target.value })
                   }
@@ -55,6 +56,7 @@ const FeedbackForm = () => {
                   className="form-control"
                   id="email"
                   placeholder="Email"
+                  maxLength={320}
                   onChange={(e) =>
                     setFeedback({ ...feedback, email: e.target.value })
                   }
@@ -82,6 +84,7 @@ const FeedbackForm = () => {
                   className="form-control"
                   id="message"
                   placeholder="Message"
+                  maxLength={5000}
                   onChange={(e) =>
                     setFeedback({ ...feedback, message: e.target.value })
                   }
