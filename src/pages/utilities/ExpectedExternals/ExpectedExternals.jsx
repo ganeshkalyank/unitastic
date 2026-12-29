@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
 import "./ExpectedExternals.css";
 
 import { calculateExternals } from "../../../utils/calculators";
@@ -16,8 +17,8 @@ const ExpectedExternals = () => {
 
       <Navbar />
       <div className="container externals-container">
-        <div className="row d-flex justify-content-center p-3 mt-5">
-          <div className="col-lg-6 container shadow bg-white p-3 rounded-3">
+        <div className="row calculator-layout justify-content-center p-3 mt-5">
+          <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
             <h4 className="text-center">Expected Externals</h4>
             <p>
               Calculate the externals marks required to get each overall grade
@@ -72,6 +73,7 @@ const ExpectedExternals = () => {
               </tbody>
             </table>
           </div>
+          <DesktopAdSidebar />
         </div>
       </div>
       <Footer />

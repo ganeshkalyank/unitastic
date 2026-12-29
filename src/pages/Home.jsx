@@ -5,20 +5,14 @@ import Footer from "../components/Footer/Footer";
 import library from "../assets/library.svg";
 import calculator from "../assets/calculator.svg";
 import Quote from "../components/Quote/Quote";
+import AdUnit from "../components/AdUnit/AdUnit";
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMugHot } from "@fortawesome/free-solid-svg-icons";
 
 import { BASE_URL } from "../utils/constants";
 
 const Home = () => {
-  useEffect(() => {
-    if (window.adsbygoogle && !window.adsbygoogle.loaded) {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    }
-  }, []);
-
   return (
     <>
       <title>Unitastic</title>
@@ -71,17 +65,6 @@ const Home = () => {
       <Quote />
       <div className="services-container p-3">
         <div className="container">
-          <div className="mt-5 d-flex justify-content-center">
-            {/* Unitastic Horizontal Banner */}
-            <ins
-              className="adsbygoogle"
-              style={{ display: "block" }}
-              data-ad-client="ca-pub-7240094938519313"
-              data-ad-slot="1796885446"
-              data-ad-format="auto"
-              data-full-width-responsive="true"
-            ></ins>
-          </div>
           <div className="row mt-3 mt-md-5">
             <div className="col-lg-6 d-flex justify-content-center">
               <img src={library} className="img-fluid" alt="Materials" />
@@ -154,6 +137,7 @@ const Home = () => {
               <img src={calculator} className="img-fluid" alt="Calculator" />
             </div>
           </div>
+          <AdUnit />
         </div>
       </div>
       <Footer />

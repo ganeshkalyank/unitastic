@@ -7,6 +7,7 @@ import {
 } from "../../../apis/materials";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import AdUnit from "../../../components/AdUnit/AdUnit";
 import "./Semesters.css";
 import { BASE_URL } from "../../../utils/constants";
 
@@ -25,9 +26,6 @@ const Semesters = () => {
 
   useEffect(() => {
     getSemesterData();
-    if (window.adsbygoogle && !window.adsbygoogle.loaded) {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    }
   }, []);
 
   return (
@@ -79,17 +77,6 @@ const Semesters = () => {
               Login or Signup to get Personalized Materials.
             </h5>
           )}
-          <div className="w-100 d-flex justify-content-center mt-3 mt-md-5">
-            {/* Unitastic Horizontal Banner */}
-            <ins
-              className="adsbygoogle"
-              style={{ display: "block" }}
-              data-ad-client="ca-pub-7240094938519313"
-              data-ad-slot="1796885446"
-              data-ad-format="auto"
-              data-full-width-responsive="true"
-            ></ins>
-          </div>
           <h3 className="text-center mt-3 mt-md-5">Select Semester</h3>
           <div className="row gy-2 mt-3">
             {semesters.map((semester) => (
@@ -109,6 +96,7 @@ const Semesters = () => {
               </div>
             ))}
           </div>
+          <AdUnit />
         </div>
       )}
       <Footer />

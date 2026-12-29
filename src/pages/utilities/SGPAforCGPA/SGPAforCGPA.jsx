@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
 import "./SGPAforCGPA.css";
 
 import { calculateSGPAForCGPA } from "../../../utils/calculators";
@@ -20,8 +21,8 @@ const SGPAforCGPA = () => {
 
       <Navbar />
       <div className="container sgforcg-container">
-        <div className="row d-flex justify-content-center p-3">
-          <div className="col-lg-6 container shadow bg-white p-3 rounded-3">
+        <div className="row calculator-layout justify-content-center p-3">
+          <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
             <h4 className="text-center">Required SGPA Calculator</h4>
             <p>Calculate required SGPA for achieving a target CGPA.</p>
             <hr />
@@ -87,6 +88,7 @@ const SGPAforCGPA = () => {
                 : "Not Achievable"}
             </h5>
           </div>
+          <DesktopAdSidebar />
         </div>
       </div>
       <Footer />

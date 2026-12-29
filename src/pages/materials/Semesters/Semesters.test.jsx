@@ -38,6 +38,7 @@ Object.defineProperty(window, 'adsbygoogle', {
 describe("Semesters Component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    window.adsbygoogle = [];
     
     // Default mock responses
     getSemesters.mockResolvedValue([
@@ -211,11 +212,15 @@ describe("Semesters Component", () => {
       </RouterWrapper>
     );
 
+    expect(window.adsbygoogle).toHaveLength(0);
+
     await waitFor(() => {
       const adElement = container.querySelector('.adsbygoogle');
       expect(adElement).not.toBeNull();
       expect(adElement).toHaveAttribute('data-ad-client', 'ca-pub-7240094938519313');
       expect(adElement).toHaveAttribute('data-ad-slot', '1796885446');
+      expect(screen.getByText("Semester 4").compareDocumentPosition(adElement) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(window.adsbygoogle).toHaveLength(1);
     });
   });
 

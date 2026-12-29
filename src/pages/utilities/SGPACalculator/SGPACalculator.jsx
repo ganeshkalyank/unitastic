@@ -3,6 +3,7 @@ import Navbar from "../../../components/Navbar/Navbar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import Footer from "../../../components/Footer/Footer";
+import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
 import "./SGPACalculator.css";
 
 import { calculateSGPA } from "../../../utils/calculators";
@@ -23,8 +24,8 @@ const SGPACalculator = () => {
 
       <Navbar />
       <div className="container sgpa-container">
-        <div className="row d-flex justify-content-center p-3">
-          <div className="col-lg-6 container shadow bg-white p-3 rounded-3">
+        <div className="row calculator-layout justify-content-center p-3">
+          <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
             <h4 className="text-center">SGPA Calculator</h4>
             <p>Calculate your SGPA based on credits and expected grade.</p>
             <hr />
@@ -104,6 +105,7 @@ const SGPACalculator = () => {
             </button>
             <h5 className="text-center mt-3">Your SGPA is {sgpa.toFixed(4)}</h5>
           </div>
+          <DesktopAdSidebar />
         </div>
       </div>
       <Footer />

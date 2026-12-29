@@ -5,6 +5,7 @@ import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../../../firebase";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import AdUnit from "../../../components/AdUnit/AdUnit";
 import "./Semester.css";
 
 const Semester = () => {
@@ -45,9 +46,6 @@ const Semester = () => {
       setLoading(false);
     };
     getData();
-    if (window.adsbygoogle && !window.adsbygoogle.loaded) {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    }
   }, [id]);
 
   return (
@@ -67,17 +65,6 @@ const Semester = () => {
         </div>
       ) : (
         <div className="container semester-container">
-          <div className="w-100 d-flex justify-content-center">
-            {/* Unitastic Horizontal Banner */}
-            <ins
-              className="adsbygoogle"
-              style={{ display: "block" }}
-              data-ad-client="ca-pub-7240094938519313"
-              data-ad-slot="1796885446"
-              data-ad-format="auto"
-              data-full-width-responsive="true"
-            ></ins>
-          </div>
           <h3 className="text-center mt-3 mt-md-5">Select Subject</h3>
           <div className="row gy-2 mt-3">
             {depts.length > 0
@@ -118,6 +105,7 @@ const Semester = () => {
                   </div>
                 ))}
           </div>
+          <AdUnit key={id} />
         </div>
       )}
       <Footer />

@@ -4,6 +4,7 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import "./CGPACalculator.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import DesktopAdSidebar from "../../../components/AdUnit/DesktopAdSidebar";
 
 import { calculateCGPA } from "../../../utils/calculators";
 import { BASE_URL } from "../../../utils/constants";
@@ -23,8 +24,8 @@ const CGPACalculator = () => {
 
       <Navbar />
       <div className="container cgpa-container">
-        <div className="row d-flex justify-content-center p-3">
-          <div className="col-lg-6 container shadow bg-white p-3 rounded-3">
+        <div className="row calculator-layout justify-content-center p-3">
+          <div className="col-lg-6 container shadow bg-white p-3 rounded-3 calculator-card">
             <h4 className="text-center">CGPA Calculator</h4>
             <p>Calculate your CGPA based on SGPA and credits.</p>
             <hr />
@@ -98,6 +99,7 @@ const CGPACalculator = () => {
             </button>
             <h5 className="text-center mt-3">Your CGPA is {cgpa.toFixed(4)}</h5>
           </div>
+          <DesktopAdSidebar />
         </div>
       </div>
       <Footer />
