@@ -40,6 +40,7 @@ const ContributionForm = () => {
                   className="form-control"
                   id="name"
                   placeholder="Name"
+                  maxLength={200}
                   onChange={(e) =>
                     setContribution({ ...contribution, name: e.target.value })
                   }
@@ -53,6 +54,7 @@ const ContributionForm = () => {
                   className="form-control"
                   id="email"
                   placeholder="Email"
+                  maxLength={320}
                   onChange={(e) =>
                     setContribution({ ...contribution, email: e.target.value })
                   }
@@ -66,6 +68,7 @@ const ContributionForm = () => {
                   className="form-control"
                   id="semester"
                   placeholder="Semester"
+                  maxLength={50}
                   onChange={(e) =>
                     setContribution({
                       ...contribution,
@@ -82,6 +85,7 @@ const ContributionForm = () => {
                   className="form-control"
                   id="department"
                   placeholder="Department"
+                  maxLength={200}
                   onChange={(e) =>
                     setContribution({
                       ...contribution,
@@ -98,6 +102,7 @@ const ContributionForm = () => {
                   className="form-control"
                   id="course"
                   placeholder="Course"
+                  maxLength={200}
                   onChange={(e) =>
                     setContribution({ ...contribution, course: e.target.value })
                   }
@@ -111,6 +116,7 @@ const ContributionForm = () => {
                   className="form-control"
                   id="driveurl"
                   placeholder="Drive URL"
+                  maxLength={2048}
                   onChange={(e) =>
                     setContribution({
                       ...contribution,
@@ -127,6 +133,7 @@ const ContributionForm = () => {
                   className="form-control"
                   id="info"
                   placeholder="Info"
+                  maxLength={5000}
                   onChange={(e) =>
                     setContribution({ ...contribution, info: e.target.value })
                   }
