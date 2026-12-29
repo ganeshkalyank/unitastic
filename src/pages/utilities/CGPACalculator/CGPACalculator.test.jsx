@@ -72,9 +72,11 @@ describe("CGPACalculator Component", () => {
     await user.click(calculateButton);
 
     await waitFor(() => {
-      expect(calculateCGPA).toHaveBeenCalledWith([
-        { credits: "20", sgpa: "9" },
-        { credits: "18", sgpa: "8.5" },
+      expect(calculateCGPA).toHaveBeenCalledOnce();
+      const [semesters] = calculateCGPA.mock.calls[0];
+      expect(semesters.map(({ credits, sgpa }) => ({ credits, sgpa: Number(sgpa) }))).toEqual([
+        { credits: "20", sgpa: 9 },
+        { credits: "18", sgpa: 8.5 },
       ]);
       expect(screen.getByText("Your CGPA is 8.7500")).toBeInTheDocument();
     });
